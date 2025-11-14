@@ -27,7 +27,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
     },
   }),
@@ -69,7 +69,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
 
       const data = result.data.allJobs.nodes
@@ -93,7 +93,7 @@ test(
           }
         }
       `
-      const bananaResult = await graphql(schema, bananaQuery, null, { pgClient })
+      const bananaResult = await graphql({ schema, source: bananaQuery, contextValue: { pgClient } })
       expect(bananaResult).not.toHaveProperty('errors')
 
       const bananaData = bananaResult.data.allJobs.nodes
@@ -130,7 +130,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
 
       const data = result.data.allJobs.nodes
@@ -182,7 +182,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
 
       const data = result.data.allJobs.nodes
@@ -208,7 +208,7 @@ test(
           }
         }
       `
-      const potatoResult = await graphql(schema, potatoQuery, null, { pgClient })
+      const potatoResult = await graphql({ schema, source: potatoQuery, contextValue: { pgClient } })
       expect(potatoResult).not.toHaveProperty('errors')
 
       const potatoData = potatoResult.data.allJobs.nodes
@@ -253,10 +253,10 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const ascResult = await graphql(schema, query, null, { pgClient }, { orderBy: ['FULL_TEXT_ASC'] })
+      const ascResult = await graphql({ schema, source: query, contextValue: { pgClient }, variableValues: { orderBy: ['FULL_TEXT_ASC'] } })
       expect(ascResult).not.toHaveProperty('errors')
 
-      const descResult = await graphql(schema, query, null, { pgClient }, { orderBy: ['FULL_TEXT_DESC'] })
+      const descResult = await graphql({ schema, source: query, contextValue: { pgClient }, variableValues: { orderBy: ['FULL_TEXT_DESC'] } })
       expect(descResult).not.toHaveProperty('errors')
 
       expect(ascResult).not.toEqual(descResult)
@@ -320,7 +320,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
       expect(result.data.allOrders.nodes).toHaveLength(2)
     },
@@ -382,7 +382,7 @@ test(
       `
       expect(schema).toMatchSnapshot()
 
-      const result = await graphql(schema, query, null, { pgClient })
+      const result = await graphql({ schema, source: query, contextValue: { pgClient } })
       expect(result).not.toHaveProperty('errors')
       expect(result.data.allOrders.nodes).toHaveLength(3)
     },
